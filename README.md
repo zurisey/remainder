@@ -1,93 +1,56 @@
-# ReMainDer 📸🎥
+# ReMainDer
 
-Platform arsip kenangan privat berbasis web (Mobile-First Full-Screen Vertical Feed) untuk lingkar pertemanan, dioptimalkan khusus untuk **Supabase Free Tier**.
-
----
-
-## ✨ Fitur Utama
-1. **Gerbang Masuk Tanpa Login (Dual-Code Gate)**: Masuk menggunakan Kode Room (anggota) atau Kode Admin (panel manajemen room) tanpa registrasi akun yang rumit.
-2. **Linimasa Kronologis Vertikal (`1 → N`)**: Arsip foto dan video tersusun kronologis. Login awal dimulai dari arsip pertama (`Memory #1`), dan unggahan baru otomatis melompat ke posisi terbaru (*Post-Upload Jump*).
-3. **Optimasi Bandwidth & Penyimpanan (Supabase Free Tier)**:
-   - Kompresi foto otomatis di sisi klien ke format **WebP** (`1080px`, kualitas `0.78`).
-   - Validasi dan pembatasan durasi video (maksimal `20 detik`).
-   - Manajemen *viewport* (`IntersectionObserver`) untuk auto-pause video di luar layar guna menghemat kuota *bandwidth*.
-   - Auto-unmuted saat memasuki video aktif di layar.
-4. **Filter Tahun Dinamis**: Bar navigasi kapsul kaca untuk menyaring kenangan berdasarkan tahun.
-5. **Mode Fokus Caption (`...`)**: Memperluas caption panjang dengan efek latar belakang meredup (*backdrop dimming 65%*).
-6. **Bottom Sheet History Pribadi**: Menampilkan galeri unggahan pribadi berdasarkan *Device ID*, dengan fitur sunting caption dan hapus unggahan.
-7. **Admin Panel**: CRUD Room lengkap dengan perlindungan *Stored Procedures RPC* dan pembersihan file fisik di *Supabase Storage*.
+Platform arsip kenangan privat berbasis web (*Mobile-First Full-Screen Vertical Feed*) untuk lingkar pertemanan, dirancang dan dioptimalkan khusus untuk efisiensi kuota **Supabase Free Tier**.
 
 ---
 
-## 🛠️ Stack Teknologi
-* **Framework**: Next.js 14 (App Router) / React / TypeScript
-* **Styling**: Tailwind CSS (Ice White `#F3F6FA`, Midnight Navy `#0D1117`, Slate Blue Glass `#18202C`, Muted Sage Green `#8AB8A8`)
-* **Backend & Database**: Supabase PostgreSQL & Storage (`memories-media`)
-* **Keamanan**: PostgreSQL Stored Functions (`SECURITY DEFINER`)
+## Ringkasan Proyek
+**ReMainDer** menyediakan ruang berbagi foto dan video secara privat dalam satu kelompok (*room*) tanpa memerlukan proses registrasi akun tradisional. Aplikasi ini mengutamakan pengalaman antarmuka seluler layar penuh dengan linimasa kronologis serta mekanisme kompresi media di sisi klien (*client-side*) untuk menjaga performa pemuatan dan menghemat ruang penyimpanan.
 
 ---
 
-## 🚀 Panduan Instalasi & Menjalankan Proyek
+## Fitur Utama
 
-1. **Clone / Buka Direktori Proyek**:
+1. **Gerbang Masuk Tanpa Login (*Dual-Code Gate*)**
+   Akses instan ke dalam ruang arsip menggunakan **Kode Room** (untuk anggota) atau **Kode Admin** (untuk pengelolaan *room*) tanpa registrasi email maupun kata sandi pengguna.
+2. **Linimasa Kronologis Vertikal (`1 → N`)**
+   Arsip foto dan video disusun secara berurutan berdasarkan waktu. Sesi awal dimulai dari memori pertama (`Memory #1`), sementara unggahan baru otomatis mengarahkan tampilan ke posisi terbaru (*Post-Upload Jump*).
+3. **Optimasi Bandwidth & Penyimpanan**
+   - **Kompresi Gambar Otomatis:** Konversi dan kompresi foto di sisi klien ke format **WebP** (resolusi maksimal `1080px`, kualitas `0.78`) sebelum diunggah.
+   - **Pembatasan Durasi Video:** Validasi durasi video maksimal `20 detik` sebelum proses unggah dijalankan.
+   - **Manajemen Viewport:** Menggunakan `IntersectionObserver` untuk menjeda (*auto-pause*) video di luar area pandang dan mengaktifkan suara (*auto-unmute*) hanya pada video yang sedang aktif di layar.
+4. **Filter Tahun Dinamis**
+   Navigasi kapsul untuk menyaring dan melompat ke arsip kenangan berdasarkan tahun tertentu.
+5. **Mode Fokus Caption (`...`)**
+   Tampilan perluasan teks deskripsi panjang dengan latar belakang meredup (*backdrop dimming* 65%) agar nyaman dibaca tanpa mengganggu visual utama.
+6. **Riwayat Unggahan Pribadi (*Bottom Sheet History*)**
+   Galeri khusus yang melacak unggahan milik pengguna berdasarkan *Device ID* lokal, dilengkapi fitur penyuntingan *caption* dan penghapusan media.
+7. **Panel Administrator**
+   Manajemen *room* (CRUD) yang dilindungi oleh *Stored Procedures* (RPC) PostgreSQL serta sinkronisasi penghapusan berkas fisik pada *Supabase Storage*.
+
+---
+
+## Tumpukan Teknologi (*Tech Stack*)
+
+- **Framework:** Next.js 14 (App Router), React, TypeScript
+- **Styling:** Tailwind CSS (Palet tema: *Ice White* `#F3F6FA`, *Midnight Navy* `#0D1117`, *Slate Blue Glass* `#18202C`, *Muted Sage Green* `#8AB8A8`)
+- **Backend & Basis Data:** Supabase PostgreSQL & Supabase Storage (bucket: `memories-media`)
+- **Keamanan:** PostgreSQL Stored Functions (`SECURITY DEFINER`) & validasi akses berbasis kode
+
+---
+
+## Prasyarat Sistem
+
+Sebelum menjalankan proyek secara lokal, pastikan lingkungan pengembangan Anda telah memiliki:
+- **Node.js** versi `18.17` atau lebih baru
+- **npm** / **yarn** / **pnpm**
+- Akun dan proyek aktif di **Supabase** (beserta skema tabel, fungsi RPC, dan *storage bucket* `memories-media` yang telah dikonfigurasi berdasarkan berkas `docs/erd.md` dan `docs/architecture_security.md`)
+
+---
+
+## Panduan Instalasi & Pengembangan Lokal
+
+1. **Kloning Repositori dan Masuk ke Direktori Proyek**
    ```bash
-   cd "D:\Main Folder\Visual Studio Code\zurisey\Project\reroll"
-   ```
-
-2. **Instal Dependensi**:
-   ```bash
-   npm install
-   ```
-
-3. **Konfigurasi Environment (`.env.local`)**:
-   Buat atau sesuaikan file `.env.local` di root proyek:
-   ```env
-   NEXT_PUBLIC_SUPABASE_URL=https://your-project-ref.supabase.co
-   NEXT_PUBLIC_SUPABASE_ANON_KEY=your-supabase-anon-key-here
-   ```
-
-4. **Jalankan Mode Pengembangan**:
-   ```bash
-   npm run dev
-   ```
-   Buka [http://localhost:3000](http://localhost:3000) di browser Anda (disarankan mode *mobile viewport* / *Responsive Design Mode*).
-
----
-
-## 🔑 Kredensial Default
-* **Kode Admin**: `ADM-GENG26#`
-* **Kode Room Contoh**: `GENG-2026` (Room: *Circle Kita*)
-
----
-
-## 📂 Struktur Folder Proyek
-```text
-reroll/
-├── docs/                        # Dokumentasi & Blueprint Lengkap
-│   ├── prd.md                   # Product Requirements Document
-│   ├── requirements_set.md      # Matriks Kebutuhan Fungsional & NFR
-│   ├── erd.md                   # Skema Database & SQL Migrasi
-│   ├── design_system.md         # Design Tokens & 8 Layar UI
-│   └── architecture_security.md # Kontrak RPC & Keamanan Storage
-├── kit/                         # Referensi & aset desain mentah
-├── public/                      # Aset statis terstruktur
-│   ├── icons/                   # Favicon aplikasi
-│   └── images/                  # Aset gambar statis
-└── src/
-    ├── app/                     # App Router (layout.tsx, page.tsx, globals.css)
-    ├── components/
-    │   ├── admin/               # AdminPanel, RoomCard, RoomFormModal, DeleteRoomModal
-    │   ├── feed/                # MemoryFeed, MemoryItem, FeedHeader, HistorySheet, UploadModal, CameraCapture, CaptionOverlay
-    │   ├── landing/             # HeroSection, PhoneMockup, EntryCard, InfoModal
-    │   ├── layout/              # Navbar, Footer
-    │   └── ui/                  # BrandLogo, ConfirmDialog
-    ├── constants/               # Konstanta & konfigurasi terpusat (app.ts)
-    ├── hooks/                   # Custom React hooks (useDeviceIdentity, useMemories)
-    ├── lib/                     # Utilitas & integrasi Supabase (supabase/client.ts, supabase/rpc.ts, mediaCompressor.ts, deviceIdentity.ts)
-    └── types/                   # Definisi TypeScript terpusat (index.ts)
-```
-
----
-
-## 📄 Lisensi
-Proyek ini dibuat untuk keperluan arsip kenangan privat pertemanan berdasarkan spesifikasi blueprint arsitektur v1.0.
+   git clone <url-repositori-anda>
+   cd reroll
