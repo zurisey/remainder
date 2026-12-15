@@ -1,0 +1,66 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-canvas: #F3F6FA;
+  --text-primary: #0D1117;
+  --glass-surface: #18202C;
+  --accent-sage: #8AB8A8;
+  --text-secondary: #94A3B8;
+  --accent-danger: #F87171;
+}
+
+body {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* Subtle architectural grid canvas matching ReMainDer hero background */
+.bg-hero-grid {
+  background-color: #F3F6FA;
+  background-image:
+    linear-gradient(to right, rgba(24, 32, 44, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(24, 32, 44, 0.05) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Glass surface helpers based on #18202C */
+.glass-surface {
+  background-color: rgba(24, 32, 44, 0.78);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  border-color: rgba(24, 32, 44, 0.65);
+}
+
+.glass-sheet {
+  background-color: rgba(24, 32, 44, 0.94);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+@layer utilities {
+  .scrollbar-none::-webkit-scrollbar {
+    display: none;
+  }
+  .scrollbar-none {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.animate-fadeIn {
+  animation: fadeIn 0.2s ease-out forwards;
+}
